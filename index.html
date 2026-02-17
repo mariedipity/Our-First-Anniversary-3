@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For You ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffdce9,#fff0f6);
+  font-family:Arial,sans-serif;
+  overflow:hidden;
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  color:#ff6b99;
+  opacity:.5;
+  animation:float 8s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+
+/* envelope */
+#envelope{
+  width:260px;
+  height:170px;
+  position:relative;
+  cursor:pointer;
+  transition:.4s;
+}
+.base{
+  width:100%;
+  height:100%;
+  background:#ff4d6d;
+  border-radius:12px;
+  position:absolute;
+}
+.flap{
+  width:100%;
+  height:85px;
+  background:#ff6b81;
+  position:absolute;
+  top:0;
+  transform-origin:top;
+  transition:transform .8s;
+  border-radius:12px 12px 0 0;
+}
+#envelope.open .flap{
+  transform:rotateX(180deg);
+}
+
+/* letter */
+#letter{
+  width:320px;
+  background:white;
+  padding:20px;
+  border-radius:16px;
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%) translateY(120px);
+  opacity:0;
+  transition:all 1s ease;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+#envelope.open #letter{
+  transform:translateX(-50%) translateY(-80px);
+  opacity:1;
+}
+
+h3{color:#ff4d6d;margin-top:0;}
+#countdown{
+  font-size:13px;
+  color:#777;
+  margin-bottom:10px;
+}
+
+button{
+  margin:8px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+.yes{background:#ff6b81;color:white;}
+.no{background:#eee;position:relative;}
+
+#loveMsg{
+  display:none;
+  margin-top:12px;
+  color:#ff4d6d;
+  font-size:18px;
+}
+/* heart burst */
+.burst{
+  position:absolute;
+  font-size:20px;
+  animation:burst 1s forwards;
+}
+@keyframes burst{
+  to{
+    transform:translate(var(--x),var(--y)) scale(0);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="envelope" onclick="openEnvelope()">
+  <div class="base"></div>
+  <div class="flap"></div>
+
+  <div id="letter">
+    <h3>Hi love 💖</h3>
+    <div id="countdown"></div>
+
+    <p>
+      Will you spend the day on <b>1st March</b> with me?  
+      ✨ I really want to make beautiful memories with you ✨
+    </p>
+
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <input type="hidden" name="answer" id="answer">
+
+      <button class="yes"
+      onclick="setAnswer('Accepted ❤️'); explodeHearts();">
+        Accept 💕
+      </button>
+
+      <button type="button" class="no" id="noBtn">
+        Decline 🥺
+      </button>
+    </form>
+
+    <div id="loveMsg">
+      AHHH 💖 I can’t wait for our date!!
+    </div>
+  </div>
+</div>
+
+<script>
+
+/* floating hearts background */
+for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(12+Math.random()*20)+"px";
+  h.style.animationDuration=(5+Math.random()*6)+"s";
+  document.body.appendChild(h);
+}
+
+function openEnvelope(){
+  document.getElementById("envelope").classList.add("open");
+}
+
+/* countdown */
+const target=new Date("March 1, 2026");
+const now=new Date();
+const diff=Math.ceil((target-now)/(1000*60*60*24));
+document.getElementById("countdown").innerText =
+diff>0 ? diff+" days until our special day 💕" : "It’s today!! 💖";
+
+/* answer */
+function setAnswer(choice){
+  document.getElementById("answer").value=choice;
+  document.getElementById("loveMsg").style.display="block";
+}
+
+/* runaway decline button */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.transform=
+   `translate(${Math.random()*120-60}px, ${Math.random()*60-30}px)`;
+});
+
+/* hearts explosion */
+function explodeHearts(){
+  for(let i=0;i<20;i++){
+    const b=document.createElement("div");
+    b.className="burst";
+    b.innerHTML="💖";
+    b.style.left="50%";
+    b.style.top="50%";
+    b.style.setProperty("--x",(Math.random()*300-150)+"px");
+    b.style.setProperty("--y",(Math.random()*300-150)+"px");
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),1000);
+  }
+}
+</script>
+
+</body>
+</html>
+https://formspree.io/f/xdalzpkq
